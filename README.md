@@ -16,6 +16,9 @@ My answer so far is to stop relying on the model behaving well. The model propos
 
 A local-first, Windows-first harness for any model, with permissions and memory built into the protocol instead of added on top of a chat UI. Currently v0.5.0 at controlled-pilot stage. [Repository](https://github.com/HARI9037/Samaktha) (public to read, all rights reserved).
 
+![Samaktha last commit](https://img.shields.io/github/last-commit/HARI9037/Samaktha?style=flat&label=Samaktha%20last%20commit&color=0d1117&labelColor=30363d)
+![Samaktha commits in the last 30 days](https://img.shields.io/github/commit-activity/m/HARI9037/Samaktha?style=flat&label=commits%20(30%20days)&color=0d1117&labelColor=30363d)
+
 ```mermaid
 flowchart TD
     A["Request<br/>TUI, CLI or API"] --> B["CAP<br/>policy, approval,<br/>signed permit"]
@@ -91,6 +94,14 @@ Source: the repo's [Architecture State](https://github.com/HARI9037/Samaktha/blo
 - [Simple-To-Do-CLI-App](https://github.com/HARI9037/Simple-To-Do-CLI-App): Python task manager with JSON storage.
 
 </details>
+
+---
+
+## Recent activity
+
+<!--LIVE:START-->
+_Updated automatically by a scheduled GitHub Action. Run the workflow once to fill this in._
+<!--LIVE:END-->
 
 ---
 
