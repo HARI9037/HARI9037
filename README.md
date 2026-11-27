@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.svg" width="100%" alt="Sreehari R Nair. AI agent systems. A model proposes, CAP permits, the runtime executes, evidence is recorded.">
+  <img width="100%" alt="Sreehari R Nair. AI agent systems. A model proposes, CAP permits, the runtime executes, evidence is recorded.">
 </p>
 
 I'm Sreehari R Nair (Tommy), a second-year B.Tech CSE (AI) student at MITS, Kochi. I build AI agent systems.
