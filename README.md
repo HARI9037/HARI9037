@@ -94,14 +94,6 @@ Source: the repo's [Architecture State](https://github.com/HARI9037/Samaktha/blo
 
 ---
 
-## Recent activity
-
-<!--LIVE:START-->
-_Updated automatically by a scheduled GitHub Action. Run the workflow once to fill this in._
-<!--LIVE:END-->
-
----
-
 ## Stack and links
 
 Python, FastAPI, React, Vite, Tailwind, SQLite, pytest. Rust for the Samaktha TUI client (in progress).
