@@ -1,144 +1,111 @@
-# Hi, I'm Sreehari R Nair 👋
+<p align="center">
+  <img src="assets/header.svg" width="100%" alt="Sreehari R Nair. AI agent systems. A model proposes, CAP permits, the runtime executes, evidence is recorded.">
+</p>
 
-### AI Systems & Agent Infrastructure Builder
+I'm Sreehari R Nair (Tommy), a second-year B.Tech CSE (AI) student at MITS, Kochi. I build AI agent systems.
 
-I'm a Computer Science student focused on building **AI systems that are reliable, controllable, and actually useful**.
+The question I care about: **how do you use an agent without having to trust it?**
 
-I’m particularly interested in the engineering problems behind AI agents — **planning, memory, tool use, execution, model routing, security, and human-in-the-loop control**.
+My answer so far is to stop relying on the model behaving well. The model proposes. Deterministic code decides what is allowed, and a separate record shows what actually ran.
 
-Currently, I'm building **Samaktha**, a local-first AI agent infrastructure project designed around strict boundaries between cognition and execution.
-
----
-
-## 🚀 What I'm Building
-
-### 🧠 [Samaktha](https://github.com/HARI9037/Samaktha)
-
-**AI agent infrastructure focused on controlled, observable execution.**
-
-Samaktha separates cognitive planning from deterministic execution through dedicated subsystems for:
-
-* 🛡️ **CAP** — governance, policy, and approval
-* 🧠 **GAMBIT** — planning, reflection, and learning
-* ⚙️ **Runtime** — deterministic task execution
-* 🔀 **Router** — model/provider selection
-* 🧩 **Tools & Providers** — controlled external interaction
-* 💾 **Memory** — sessions, context, and learned skills
-* 🎭 **Personality & Conversation** — behavioral consistency and continuity
-* 🔎 **Intelligence** — RAG, knowledge graphs, and learning pipelines
-* 🎙️ **Voice Runtime** — STT, TTS, VAD, and wake-word support
-* 🖥️ **Windows TUI** — native terminal-based interaction
-
-> **Think in cloud → Act locally → Confirm everything.**
+**Looking for:** a paid, on-site AI / Python internship, June to July 2027, in Kerala or elsewhere in India. [LinkedIn](https://www.linkedin.com/in/sreehari-r-nair/) is the best way to reach me.
 
 ---
 
-### 🤖 [CAP — Context-Aware Partner](https://github.com/HARI9037/CAP)
+## Samaktha
 
-My earlier AI workflow assistant project, built around a simple principle:
+A local-first, Windows-first harness for any model, with permissions and memory built into the protocol instead of added on top of a chat UI. Currently v0.5.0 at controlled-pilot stage. [Repository](https://github.com/HARI9037/Samaktha) (public to read, all rights reserved).
 
-> **Context should be part of the product, not invisible prompt glue.**
-
-CAP combines:
-
-* React + Vite frontend
-* FastAPI backend
-* LLM orchestration
-* SQLite session memory
-* Workflow state tracking
-* Model routing
-* Human confirmation for mutating actions
-* Safe fallback behavior
-
-CAP was developed as an AI hackathon project and became the foundation for many of the architectural ideas that later evolved into Samaktha.
-
----
-
-## 🛠️ Current Technical Focus
-
-```text
-AI Agents
-├── Agent Architecture
-├── LLM Orchestration
-├── Model Routing
-├── Memory Systems
-├── Tool Execution
-├── Human-in-the-Loop Systems
-├── RAG & Knowledge Systems
-└── Multi-Agent Execution
-
-Engineering
-├── Python
-├── FastAPI
-├── React
-├── Next.js
-├── SQLite
-├── PostgreSQL
-├── REST APIs
-├── Git & GitHub
-└── System Architecture
+```mermaid
+flowchart TD
+    A["Request<br/>TUI, CLI or API"] --> B["CAP<br/>policy, approval,<br/>signed permit"]
+    B --> C["GAMBIT<br/>plans, cannot execute"]
+    C --> D["Router<br/>picks model and provider"]
+    D --> E["Runtime<br/>checks the permit, then runs"]
+    E --> F["Evidence store<br/>what actually ran"]
 ```
 
----
+CAP decides whether an action is allowed and issues a signed permit bound to that exact action. GAMBIT plans but has no way to run anything. The runtime refuses any provider or tool call without a valid permit, and records what happened separately from anything the model says.
 
-## 🧪 How I Like to Build
+<details>
+<summary><b>Design rules the code is held to</b></summary>
 
-I care about more than making an AI system *work once*.
+- Models and planners may propose actions; they cannot execute them.
+- Every provider or tool task enters the runtime with a signed permit bound to the exact principal and operation.
+- Tool success comes from execution evidence, never from generated text.
+- Local-only and privacy constraints survive routing, retries and fallback.
+- Memory is scoped by principal, session and workspace.
+- Recovery never automatically replays an action whose effect is uncertain.
 
-I focus on:
+Source: the repo's [Architecture State](https://github.com/HARI9037/Samaktha/blob/main/docs/ARCHITECTURE_STATE.md) document.
 
-**Clear boundaries → observable execution → controlled side effects → explicit state → testable behavior**
+</details>
 
-When something breaks, I prefer understanding **why** it broke rather than simply patching the symptom.
+<details>
+<summary><b>Status: working, conditional, roadmap</b></summary>
 
----
+**Working in the 0.5.0 pilot**
 
-## 📌 Current Focus
+- Permit-checked execution path with per-task validation in the runtime
+- Governed filesystem access and an allowlisted shell
+- Scoped local memory, sessions, notes and tasks
+- Windows packaging (unsigned pilot build)
+- 3,131 of 3,151 automated tests passed on 18 November 2026, with 20 known failures being fixed. No real-user pilot result is claimed yet.
 
-I'm currently spending most of my time on:
+**Conditional**
 
-* 🧠 Evolving Samaktha's agent architecture
-* 🔐 Improving security and execution boundaries
-* 💾 Building better memory and context systems
-* 🛠️ Expanding the tool ecosystem
-* 🤝 Exploring multi-agent execution
-* 🖥️ Building a Windows-first local AI experience
-* 📚 Strengthening my software engineering fundamentals
+- Provider conversation needs a configured local or cloud provider
+- Web search is approval-gated and depends on external search backends
+- SMTP email send is experimental
 
----
+**Not available or simulated**
 
-## 🏆 Selected Work
+- Messaging is simulated; browser and media tools are unavailable; plugins are engineering-only
 
-| Project         | Focus                               | Status    |
-| --------------- | ----------------------------------- | --------- |
-| 🧠 **Samaktha** | AI Agent Infrastructure             | 🚧 Active |
-| 🤖 **CAP**      | Context-Aware AI Workflow Assistant | ✅ MVP     |
+**Roadmap**
 
----
+- RAG retrieval memory (not in 0.5.0)
+- Rust TUI client (in progress, `clients/rust-tui`)
 
-## 📈 What I'm Learning
-
-I'm continuously improving in:
-
-* Software architecture
-* AI/LLM systems
-* Backend engineering
-* Distributed systems concepts
-* Security-conscious application design
-* Testing and reliability
-* Developer tooling
+</details>
 
 ---
 
-## 🔗 Connect
+## Other work
 
-* 💼 [LinkedIn](https://www.linkedin.com/in/sreehari-r-nair/)
-* 🐙 [GitHub](https://github.com/HARI9037)
+**[CAP](https://github.com/HARI9037/CAP)** is a context-aware workflow assistant I built for an OpenAI hackathon: chat with session memory, tracked workflow state, and a confirmation API that mutating actions must pass. React, Vite, FastAPI, Groq, SQLite. [Live demo](https://cap-mvp-v2.vercel.app). Its core idea, that nothing mutating runs without confirmation, carried into Samaktha as the policy and approval layer.
+
+<details>
+<summary><b>CAP: what works and what does not yet</b></summary>
+
+**Works:** health, chat, memory and confirm API routes; SQLite session memory with workflow state; structured JSON replies from the model with safe fallbacks for missing keys, timeouts and parse failures; a React UI with backend health polling and a session panel.
+
+**Not yet (roadmap in the repo):** approve and reject buttons wired to the confirm API, an executor that runs actions after confirmation, and production authentication with user-owned memory.
+
+</details>
+
+<details>
+<summary><b>Smaller repositories</b></summary>
+
+- [trafficvision-ai](https://github.com/HARI9037/trafficvision-ai): real-time vehicle detection, tracking and speed estimation with YOLOv8 and ByteTrack.
+- [Simple-To-Do-CLI-App](https://github.com/HARI9037/Simple-To-Do-CLI-App): Python task manager with JSON storage.
+
+</details>
 
 ---
 
-### ⚡ Build. Break. Understand. Rebuild.
+## Recent activity
 
-I’m not trying to build another chatbot.
+<!--LIVE:START-->
+_Updated automatically by a scheduled GitHub Action. Run the workflow once to fill this in._
+<!--LIVE:END-->
 
-I'm interested in figuring out **what reliable AI systems should look like underneath the interface.**
+---
+
+## Stack and links
+
+Python, FastAPI, React, Vite, Tailwind, SQLite, pytest. Rust for the Samaktha TUI client (in progress).
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-sreehari--r--nair-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sreehari-r-nair/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-sreehariii.vercel.app-111827?style=flat)](https://sreehariii.vercel.app)
+[![YouTube](https://img.shields.io/badge/YouTube-%40buildwithtommy-FF0000?style=flat&logo=youtube&logoColor=white)](https://www.youtube.com/@buildwithtommy)
